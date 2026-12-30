@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Plugins by Harel Lesnick</title>
+  <meta name="description" content="Free audio plug-ins by Harel Lesnick.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <linearGradient id="folder-back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43a6e0"/><stop offset="1" stop-color="#2a7fbd"/>
+    </linearGradient>
+    <linearGradient id="folder-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93daff"/><stop offset="1" stop-color="#4fb0e8"/>
+    </linearGradient>
+  </svg>
+
+  <template id="folder-art">
+    <svg class="folder" viewBox="0 0 128 104" aria-hidden="true">
+      <path fill="url(#folder-back)" d="M4 14a9 9 0 0 1 9-9h28c3.500 0 6 1 8.500 3.500l3 3c2 2 4 3 7.500 3h55a9 9 0 0 1 9 9v70a9 9 0 0 1-9 9H13a9 9 0 0 1-9-9z"/>
+      <g class="folder-front">
+        <rect x="4" y="27" width="120" height="75" rx="9" fill="url(#folder-front)"/>
+        <path d="M13 28h102" stroke="#fff" stroke-opacity=".6" stroke-width="1.500"/>
+      </g>
+    </svg>
+  </template>
+
+  <a class="home-btn" id="home-link" href="https://harellesnick.com">harellesnick.com</a>
+
+  <h1 class="sr-only">Free audio plug-ins by Harel Lesnick</h1>
+  <main id="desktop" class="desktop"></main>
+
+  <dialog id="info" class="xp" aria-labelledby="info-title">
+    <div class="xp-titlebar">
+      <img class="xp-title-icon" src="images/props-icon.png" alt="">
+      <h2 class="xp-title" id="info-title"></h2>
+      <form method="dialog"><button class="xp-title-close" aria-label="Close">&#x2715;</button></form>
+    </div>
+
+    <div class="xp-tabs"><span class="xp-tab" id="info-tab"></span></div>
+
+    <div class="xp-body">
+      <div class="name-row">
+        <span id="info-icon"></span>
+        <span class="name-field" id="info-name"></span>
+      </div>
+      <div id="info-preview"></div>
+      <hr>
+      <dl id="info-general"></dl>
+      <dl class="source">
+        <dt>Source:</dt>
+        <dd><a id="info-repo" target="_blank" rel="noopener"></a></dd>
+      </dl>
+      <hr>
+
+      <fieldset class="xp-group">
+        <legend>Features</legend>
+        <ul id="info-features" class="sunken"></ul>
+      </fieldset>
+      <fieldset class="xp-group">
+        <legend>What the buttons do</legend>
+        <table id="info-controls" class="sunken"></table>
+      </fieldset>
+      <div id="info-install"></div>
+
+      <fieldset class="xp-group">
+        <legend>Published MD5</legend>
+        <div id="md5-list"></div>
+      </fieldset>
+      <fieldset class="xp-group" id="md5-check">
+        <legend>Check your download</legend>
+        <p>Choose the file you downloaded, or drop it here. It is checked on your computer and not uploaded.</p>
+        <input type="file" id="md5-file" accept=".dmg,.zip" aria-label="Downloaded file to check">
+        <p id="md5-result" role="status"></p>
+      </fieldset>
+      <fieldset class="xp-group">
+        <legend>Or check it yourself</legend>
+        <div id="md5-commands"></div>
+      </fieldset>
+    </div>
+
+    <div class="actions">
+      <div id="info-downloads" class="downloads" aria-live="polite"></div>
+      <button type="button" id="info-verify" class="link">Check your download (MD5)</button>
+      <a id="info-release" class="link" target="_blank" rel="noopener" hidden>Release page on GitHub</a>
+    </div>
+    <div class="xp-divider"></div>
+    <form method="dialog" class="xp-footer"><button class="xp-btn">OK</button></form>
+  </dialog>
+
+  <script src="plugins.js"></script>
+  <script src="md5.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
