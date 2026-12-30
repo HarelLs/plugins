@@ -58,3 +58,6 @@ re-screenshot both PNG sizes after editing).
    issued the certificate (then "Enforce HTTPS" in the Pages settings).
 6. Last, once the address works: commit and push the main site's menu entry and "plugins" button
    (already made locally in `Portfolio Website`).
+
+## Cache
+Cloudflare and browsers keep `style.css` and `app.js` for 4 hours. After changing either, raise its `?v=` number in `index.html`.
