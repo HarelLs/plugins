@@ -203,7 +203,8 @@ function mount(host, { available, resized }) {
     canvas.style.height = `${ui._pdc_height() * zoom}px`;
     canvas.width = Math.round(width * zoom * devicePixelRatio);
     canvas.height = Math.round(ui._pdc_height() * zoom * devicePixelRatio);
-    resized(width * zoom, anchor);
+    // A panel opened or closed: the window centres again. Dragging the corner (keepZoom) holds its left edge.
+    resized(width * zoom, anchor && (keepZoom ? 'left' : 'centre'));
     draw();
   }
 

@@ -270,7 +270,12 @@
     const before = dialog.getBoundingClientRect();
     dialog.style.width = `${Math.max(MIN_WINDOW, Math.ceil(previewWidth + frameWidth()))}px`;
     if (!anchor) return;
-    // Like a real window: the left edge stays put, unless that would push it off the screen.
+    if (anchor === 'centre') {
+      offset.x = 0;
+      dialog.style.translate = `0px ${offset.y}px`;
+      return;
+    }
+    // While the corner is dragged the left edge stays put, unless that would push it off the screen.
     const after = dialog.getBoundingClientRect();
     const left = Math.max(8, Math.min(before.left, innerWidth - 8 - after.width));
     offset.x += left - after.left;
