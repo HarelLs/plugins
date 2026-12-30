@@ -223,6 +223,16 @@ function mount(host, { available, resized }) {
     ui._pdc_create();
     ui._pdc_tick(0.2); // enough audio to fill the analyzer
     ui._pdc_tick(0);
+    // On a phone the whole window would be too small to read: start with both side panels closed.
+    if (available() < ui._pdc_width() * 0.7) {
+      for (const x of [154, 94]) { // DIFF, then CHANNELS
+        ui._pdc_mouse_down(x, 14);
+        ui._pdc_mouse_up(x, 14);
+        ui._pdc_take_resize();
+      }
+      ui._pdc_mouse_leave();
+      ui._pdc_tick(0);
+    }
     fit(false);
     last = performance.now();
     frame = requestAnimationFrame(tick);

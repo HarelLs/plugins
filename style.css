@@ -271,6 +271,20 @@ code {
   .xp { font-size: 12px; }
 }
 
+/* A finger needs a bigger close button. */
+@media (pointer: coarse) {
+  .xp-title-close { width: 32px; height: 32px; font-size: 14px; }
+}
+
+/* A phone on its side: give the window's height to its content. The close button stays in the title bar. */
+@media (max-height: 500px) {
+  .xp-title-icon { width: 18px; height: 18px; }
+  .xp-title-close { width: 26px; height: 26px; }
+  .xp-tabs, .xp-footer, .xp-divider { display: none; }
+  .actions { flex-direction: row; justify-content: center; gap: 12px; padding: 6px 10px; }
+  .downloads { flex: 1; width: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .folder-front { transition: none; }
 }
