@@ -430,11 +430,28 @@
 
   /* ---------- Folders ---------- */
 
+  // A plug-in with no published release is "Coming soon": greyed out, and it does not open. Publishing
+  // the release on GitHub is all it takes to open it. ?preview opens it anyway, to look the page over first.
+  async function awaitRelease(plugin, folder) {
+    if (new URLSearchParams(location.search).has('preview')) return;
+    folder.disabled = true;
+    let release;
+    try {
+      release = await latestRelease(plugin.repo);
+    } catch {
+      folder.disabled = false; // GitHub did not answer: the window says so itself
+      return;
+    }
+    if (release) folder.disabled = false;
+    else folder.append(el('span', { className: 'plugin-soon', textContent: 'Coming soon' }));
+  }
+
   $('desktop').append(...window.PLUGINS.map((plugin) => {
     const folder = el('button', { type: 'button', className: 'plugin' },
       folderArt.cloneNode(true),
       el('span', { className: 'plugin-name', textContent: plugin.name }));
     if (plugin.demo) loadBundle(plugin.demo);
+    awaitRelease(plugin, folder);
     folder.addEventListener('click', async () => {
       if (plugin.demo) await loadBundle(plugin.demo);
       if (!dialog.open) openInfo(details(plugin), folder);

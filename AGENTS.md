@@ -59,5 +59,9 @@ re-screenshot both PNG sizes after editing).
 6. Last, once the address works: commit and push the main site's menu entry and "plugins" button
    (already made locally in `Portfolio Website`).
 
+## Coming soon
+A folder stays grey and does not open until its repo has a published release (drafts do not count). Nothing needs
+to be pushed here when one is published. To look the page over before that, add `?preview` to the address.
+
 ## Cache
 Cloudflare and browsers keep `style.css` and `app.js` for 4 hours. After changing either, raise its `?v=` number in `index.html`.

@@ -93,6 +93,12 @@ html, body {
 .plugin:hover .folder-front,
 .plugin.is-open .folder-front { transform: skewX(-7deg) scaleY(.9); }
 
+.plugin:disabled { cursor: default; }
+.plugin:disabled .folder { filter: grayscale(1); opacity: .45; }
+.plugin:disabled .folder-front { transform: none; }
+.plugin:disabled .plugin-name { color: #8a8a90; }
+.plugin-soon { font-size: 12px; color: #8a8a90; }
+
 /* ---------- XP Luna properties window (same look as harellesnick.com) ---------- */
 
 .xp {
