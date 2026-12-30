@@ -431,9 +431,8 @@
   /* ---------- Folders ---------- */
 
   // A plug-in with no published release is "Coming soon": greyed out, and it does not open. Publishing
-  // the release on GitHub is all it takes to open it. ?preview opens it anyway, to look the page over first.
+  // the release on GitHub is all it takes to open it.
   async function awaitRelease(plugin, folder) {
-    if (new URLSearchParams(location.search).has('preview')) return;
     folder.disabled = true;
     let release;
     try {
